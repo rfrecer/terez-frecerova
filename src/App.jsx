@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion as Motion } from 'framer-motion';
-import { Music, BookOpen, ArrowUpRight, Mail, Instagram, Facebook, Calendar, Disc, MapPin, ExternalLink, Camera, Headphones, Zap, Cloud } from 'lucide-react';
+import { BookOpen, ArrowUpRight, Mail, Instagram, Facebook, Calendar, Disc, MapPin, ExternalLink, Camera, Headphones, Zap, Cloud } from 'lucide-react';
 import {
   artistName,
   projectImages,
@@ -212,27 +212,39 @@ const ConcertArchive = ({ upcoming, past }) => (
 
       <div className="w-full overflow-x-auto no-scrollbar pb-6">
         <div className="flex gap-4 min-w-full w-max">
-          {past.map((gig, idx) => (
+          {past.map((gig, idx) => {
+            const day = String(new Date(gig.date).getDate()).padStart(2, '0');
+            return (
             <a key={idx} href={gig.link} target="_blank" rel="noreferrer" className="group relative cursor-pointer min-w-[280px] md:min-w-[320px] shrink-0 block">
-              <div className={`w-full aspect-square ${gig.imgColor} border-2 border-black flex items-center justify-center overflow-hidden relative transition-all group-hover:neo-shadow`}>
+              <div className={`w-full aspect-square border-2 border-black flex items-center justify-center overflow-hidden relative transition-all group-hover:neo-shadow ${gig.photoUrl ? gig.imgColor : 'bg-white'}`}>
                  {gig.photoUrl ? (
-                    <img src={gig.photoUrl} alt={gig.venue} className="absolute inset-0 w-full h-full object-cover z-10"/>
+                    <>
+                      <img src={gig.photoUrl} alt={gig.venue} className="absolute inset-0 w-full h-full object-cover z-10"/>
+                      <div className="absolute bottom-0 left-0 right-0 p-3 bg-white border-t-2 border-black translate-y-full group-hover:translate-y-0 transition-transform z-20">
+                        <p className="font-mono font-bold text-xs">{gig.displayDate} {gig.displayYear}</p>
+                        <p className="font-syne font-bold text-sm truncate">{gig.venue}</p>
+                      </div>
+                      <div className="absolute top-2 right-2 z-20 opacity-0 group-hover:opacity-100 transition-opacity bg-white border border-black p-1">
+                        <ArrowUpRight size={14} />
+                      </div>
+                    </>
                  ) : (
-                   <>
-                     <div className="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition-opacity z-10"></div>
-                     <Music className="opacity-20 text-black group-hover:scale-110 transition-transform" size={40} />
-                   </>
+                    <div className="absolute inset-0 z-10 flex flex-col justify-between p-5">
+                      <span className="font-syne font-extrabold text-6xl md:text-7xl leading-none tracking-tighter">
+                        {day}
+                      </span>
+                      <span className="font-syne font-bold text-lg md:text-xl leading-tight">
+                        {gig.venue}
+                      </span>
+                      <span className="font-mono text-xs text-gray-400">
+                        foto? nie. žilo sa.
+                      </span>
+                    </div>
                  )}
-                 <div className="absolute bottom-0 left-0 right-0 p-3 bg-white border-t-2 border-black translate-y-full group-hover:translate-y-0 transition-transform z-20">
-                   <p className="font-mono font-bold text-xs">{gig.displayDate} {gig.displayYear}</p>
-                   <p className="font-syne font-bold text-sm truncate">{gig.venue}</p>
-                 </div>
-                 <div className="absolute top-2 right-2 z-20 opacity-0 group-hover:opacity-100 transition-opacity bg-white border border-black p-1">
-                   <ArrowUpRight size={14} />
-                 </div>
               </div>
             </a>
-          ))}
+            );
+          })}
         </div>
         <div className="hidden md:flex justify-end mt-2 font-mono text-xs text-gray-500 animate-pulse">Scroll pre viac →</div>
       </div>

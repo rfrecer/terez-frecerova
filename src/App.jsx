@@ -216,7 +216,7 @@ const ConcertArchive = ({ upcoming, past }) => (
             const day = String(new Date(gig.date).getDate()).padStart(2, '0');
             return (
             <a key={idx} href={gig.link} target="_blank" rel="noreferrer" className="group relative cursor-pointer min-w-[280px] md:min-w-[320px] shrink-0 block">
-              <div className={`w-full aspect-square border-2 border-black flex items-center justify-center overflow-hidden relative transition-all group-hover:neo-shadow ${gig.photoUrl ? gig.imgColor : 'bg-white'}`}>
+              <div className="w-full aspect-square bg-white border-2 border-black flex items-center justify-center overflow-hidden relative transition-all group-hover:neo-shadow">
                  {gig.photoUrl ? (
                     <>
                       <img src={gig.photoUrl} alt={gig.venue} className="absolute inset-0 w-full h-full object-cover z-10"/>

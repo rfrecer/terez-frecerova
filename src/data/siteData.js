@@ -13,7 +13,14 @@ export const rawConcerts = [
     venue: 'Vianočná tržnica',
     city: 'Bratislava, SK',
     date: '2026-12-17',
-    link: '',
+    link: 'https://staratrznica.sk/sk/program-vianocna-trznica-2026',
+    photoUrl: '',
+  },
+  {
+    venue: 'Stanica (PPE 30 rokov)',
+    city: 'Žilina, SK',
+    date: '2026-12-10',
+    link: 'https://www.stanica.sk/event-detail/6ad38612ed3ec1b3ab7d7aac/',
     photoUrl: '',
   },
   {
@@ -27,7 +34,7 @@ export const rawConcerts = [
     venue: 'Café V lese',
     city: 'Praha, CZ',
     date: '2026-12-09',
-    link: '',
+    link: 'https://cafevlese.cz/events/jiri-imlauf-terez-frecerova/',
     photoUrl: '',
   },
   {

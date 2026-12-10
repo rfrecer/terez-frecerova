@@ -409,6 +409,7 @@ const App = () => {
 
   const { upcoming, past } = useMemo(() => {
     const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     const up = [];
     const p = [];
 
@@ -419,7 +420,7 @@ const App = () => {
 
       const enhancedConcert = { ...concert, displayDate, displayYear };
 
-      if (concertDate >= now) {
+      if (concert.date >= today) {
         up.push(enhancedConcert);
       } else {
         p.push(enhancedConcert);
